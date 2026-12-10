@@ -1217,10 +1217,11 @@ void h_glShaderSource(BridgeCtrl *C, uint8_t *D)
 
     lens[i] = (GLint)len;
 
-    if (off == 0 && len == 0)
-      src[i] = NULL;
+    /* avoid treating zero length chunks as aliased strings on buggy drivers */
+    if (len == 0)
+      src[i] = "";
     else
-      src[i] = (off == 0 && len == 0) ? NULL : (const GLchar *)dp(off);
+      src[i] = (const GLchar *)dp(off);
 
 #ifdef DEBUG_DUMP_SHADERS
     if (src[i] && len > 0)
